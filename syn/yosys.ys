@@ -1,0 +1,11 @@
+# Synthesis to Yosys generic gates. Run from the project folder: make synth
+# There is no cell library here, so the result is only a gate count.
+# It says nothing about silicon area or speed.
+
+read_verilog -sv rtl/tlb.sv rtl/ptw.sv rtl/mmu.sv
+synth -top mmu
+
+# Stop with an error if there are undriven nets, loops or multiple drivers
+check -assert
+
+stat
